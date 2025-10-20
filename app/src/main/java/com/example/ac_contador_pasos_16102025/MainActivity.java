@@ -9,12 +9,14 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import com.google.android.material.chip.Chip; // agregado: chips de UI
 import com.google.android.material.textfield.TextInputEditText; // agregado: entradas de texto
 import android.text.Editable; // agregado: para TextWatcher
 import android.text.TextWatcher; // agregado: para reaccionar a cambios de texto
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,6 +27,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.progressindicator.CircularProgressIndicator;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -51,10 +54,14 @@ public class MainActivity extends AppCompatActivity {
 
     private int currentSteps = 0;
     private long lastUpdateMs = 0L;
+    // trackers para cálculo de ritmo dinámico
+    private int currentStepsAtLastUpdate = 0;
+    private long lastUpdateMsForPace = 0L;
 
     private final BroadcastReceiver stepsReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
+            Log.d("MainActivity", "onReceive action=" + intent.getAction());
             if (StepCounterService.ACTION_STEPS_UPDATE.equals(intent.getAction())) {
                 int steps = intent.getIntExtra(StepCounterService.EXTRA_STEPS, 0);
                 updateSteps(steps);
@@ -79,7 +86,11 @@ public class MainActivity extends AppCompatActivity {
         txtKcal = findViewById(R.id.txtKcal);
         txtPace = findViewById(R.id.txtPace);
         batteryBar = findViewById(R.id.batteryBar);
+        // representar fracciones: escalamos la barra a 0..2000 para que 1% cada 20 pasos sea visible
+        // (multiplicador 20 -> cada paso reduce 1 unidad en la barra)
+        try { batteryBar.setMax(2000); batteryBar.setProgress(2000); } catch (Exception ignored) {}
         txtEnergyPct = findViewById(R.id.txtEnergyPct);
+        txtEnergyPct.setText("100.0%");
         // referencias hidratación
         inHydroGoal = findViewById(R.id.inHydroGoal); // agregado
         hydroBar = findViewById(R.id.hydroBar); // agregado
@@ -186,18 +197,27 @@ public class MainActivity extends AppCompatActivity {
         long now = System.currentTimeMillis();
         if (lastUpdateMs > 0) {
             float minutes = (now - lastUpdateMs) / 60000f;
-            if (minutes > 0.01f) {
-                // rough pace: steps per minute
-                int spm = Math.round((steps) / Math.max(1f, (now - appStartMs) / 60000f));
+            if (minutes > 0.001f) {
+                // dynamic pace: steps per minute computed from delta steps / delta time
+                int deltaSteps = steps - this.currentStepsAtLastUpdate;
+                float deltaMinutes = (now - this.lastUpdateMsForPace) / 60000f;
+                if (deltaMinutes <= 0f) deltaMinutes = 1f / 60f; // fallback very small
+                int spm = Math.round(deltaSteps / deltaMinutes);
                 txtPace.setText(spm + " spm");
             }
         }
+        // update pace trackers
+        this.currentStepsAtLastUpdate = steps;
+        this.lastUpdateMsForPace = now;
         lastUpdateMs = now;
 
-        // energy drops from 100% to 0% at 10k steps
-        int energy = Math.max(0, 100 - Math.min(steps, 10000) * 100 / 10000);
-        batteryBar.setProgress(energy);
-        txtEnergyPct.setText(energy + "%");
+        // energy: 1% por cada 20 pasos -> 0.05% por paso. Usamos float para mostrar decimales
+        float energyFloat = Math.max(0f, 100f - (steps / 20f));
+        if (energyFloat > 100f) energyFloat = 100f;
+        // la barra tiene max 2000 => multiplicador 20 (0.05% por unidad), así cada paso cambia 1 unidad
+        int scaled = Math.round(energyFloat * 20f);
+        batteryBar.setProgress(scaled);
+        txtEnergyPct.setText(String.format(Locale.getDefault(), "%.1f%%", energyFloat));
     }
 
     private final long appStartMs = System.currentTimeMillis();

@@ -105,7 +105,7 @@ public class StepCounterService extends Service implements SensorEventListener {
 
         float ax = event.values[0];
         float ay = event.values[1];
-        float az = event.values[2]; 
+        float az = event.values[2];
 
         // Eliminar gravedad con filtro de primer orden
         gravity[0] = ALPHA * gravity[0] + (1 - ALPHA) * ax; // actualizado
@@ -143,7 +143,10 @@ public class StepCounterService extends Service implements SensorEventListener {
         // Envía broadcast
         Intent i = new Intent(ACTION_STEPS_UPDATE);
         i.putExtra(EXTRA_STEPS, steps);
+        i.setPackage(getPackageName());
         sendBroadcast(i);
+
+        Log.d("StepCounterService", "Broadcast enviado steps=" + steps);
     }
 
     private Notification buildNotification(int steps) {
