@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen_dark"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_card_dark"
+                android:padding="6dp"
+                android:src="@drawable/ic_stride_energy"
+                android:contentDescription="@string/app_name" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="StepLife"
+                android:textColor="@color/txtPrimary"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <!-- Card: Progreso de pasos (sin botones) -->
+        <LinearLayout
+            android:id="@+id/cardSteps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Progreso de pasos"
+                android:textColor="@color/txtSecondary"
+                android:textSize="13sp"
+                android:letterSpacing="0.02" />
+
+            <!-- Contenedor centrado del anillo y el texto -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_gravity="center">
+
+                <!-- Anillo -->
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/ringProgress"
+                    android:layout_width="260dp"
+                    android:layout_height="260dp"
+                    android:layout_gravity="center"
+                    android:indeterminate="false"
+                    app:indicatorSize="16dp"
+                    app:trackThickness="10dp"
+                    app:indicatorDirectionCircular="clockwise"
+                    app:trackColor="@color/track"
+                    app:indicatorInset="10dp"
+                    app:showAnimationBehavior="inward"
+                    app:hideAnimationBehavior="outward"
+                    android:max="10000"
+                    android:progress="0"
+                    app:indicatorColor="@color/accGradientStart" />
+
+                <!-- Texto centrado dentro del anillo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/txtSteps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/txtPrimary"
+                        android:textStyle="bold"
+                        android:textSize="42sp" />
+
+                    <TextView
+                        android:id="@+id/txtGoal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="de 10,000 pasos"
+                        android:textColor="@color/txtSecondary"
+                        android:textSize="14sp"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </FrameLayout>
+
+
+            <!-- Quick stats -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3"
+                android:layout_marginTop="24dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_dark"
+                    android:padding="12dp"
+                    android:layout_marginEnd="8dp">
+                    <TextView
+                        android:id="@+id/txtKm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00"
+                        android:textColor="@color/txtPrimary"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="km (estimado)"
+                        android:textColor="@color/txtSecondary"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_dark"
+                    android:padding="12dp"
+                    android:layout_marginEnd="8dp">
+                    <TextView
+                        android:id="@+id/txtPace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textColor="@color/txtPrimary"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ritmo"
+                        android:textColor="@color/txtSecondary"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_dark"
+                    android:padding="12dp">
+                    <TextView
+                        android:id="@+id/txtKcal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/txtPrimary"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="kcal (estimado)"
+                        android:textColor="@color/txtSecondary"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Nota de reseteo automático -->
+            <TextView
+                android:id="@+id/txtResetHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Los pasos y energía se reinician automáticamente a las 00:00."
+                android:textColor="@color/txtSecondary"
+                android:textSize="12sp"
+                android:layout_marginTop="12dp"/>
+        </LinearLayout>
+
+        <!-- Card: Energía -->
+        <LinearLayout
+            android:id="@+id/cardEnergy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Energía del día"
+                android:textColor="@color/txtSecondary"
+                android:textSize="13sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ProgressBar
+                    android:id="@+id/batteryBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="22dp"
+                    android:layout_weight="1"
+                    android:progress="100"
+                    android:max="100"
+                    android:progressDrawable="@drawable/progress_battery"
+                    android:background="@drawable/bg_card_dark"/>
+
+                <TextView
+                    android:id="@+id/txtEnergyPct"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="100%"
+                    android:textColor="@color/txtPrimary"
+                    android:textStyle="bold"
+                    android:layout_marginStart="12dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="La energía baja conforme subes tus pasos (configurable)."
+                android:textColor="@color/txtSecondary"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Card: Hidratación -->
+        <LinearLayout
+            android:id="@+id/cardHydration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_water"
+                    android:contentDescription="@null"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hidratación"
+                    android:textColor="@color/txtSecondary"
+                    android:textSize="13sp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Objetivo diario (ml)"
+                app:hintTextColor="@color/txtSecondary">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inHydroGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:text="2500"
+                    android:textColor="@color/txtPrimary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp">
+
+                <ProgressBar
+                    android:id="@+id/hydroBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="18dp"
+                    android:layout_weight="1"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/progress_hydration"/>
+
+                <TextView
+                    android:id="@+id/txtHydroPct"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textColor="@color/txtPrimary"
+                    android:textStyle="bold"
+                    android:layout_marginStart="10dp"/>
+            </LinearLayout>
+
+            <!-- Acciones rápidas -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsHydro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:singleLine="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chAdd250"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Action"
+                    android:text="+250 ml"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chAdd500"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Action"
+                    android:text="+500 ml"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chAdd1000"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Action"
+                    android:text="+1000 ml"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Recordatorios -->
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swHydroReminders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Recordatorios de agua según energía"
+                android:textColor="@color/txtPrimary"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <!-- Card: Alimentación -->
+        <LinearLayout
+            android:id="@+id/cardNutrition"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="90dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_food"
+                    android:contentDescription="@null"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Alimentación"
+                    android:textColor="@color/txtSecondary"
+                    android:textSize="13sp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Objetivo diario (kcal)">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inKcalGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:text="2200"
+                    android:textColor="@color/txtPrimary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Consumidas (kcal)">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inKcalNow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:text="0"
+                    android:textColor="@color/txtPrimary"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp">
+
+                <ProgressBar
+                    android:id="@+id/nutriBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="18dp"
+                    android:layout_weight="1"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/progress_nutrition"/>
+
+                <TextView
+                    android:id="@+id/txtNutriPct"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textColor="@color/txtPrimary"
+                    android:textStyle="bold"
+                    android:layout_marginStart="10dp"/>
+            </LinearLayout>
+
+            <!-- Marcadores de comidas -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsMeals"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:singleSelection="false">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chDesayuno"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:text="Desayuno"
+                    android:checkable="true"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chAlmuerzo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:text="Almuerzo"
+                    android:checkable="true"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chCena"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:text="Cena"
+                    android:checkable="true"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chSnack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:text="Snack"
+                    android:checkable="true"
+                    android:textColor="@color/txtPrimary"
+                    app:chipBackgroundColor="@color/card"/>
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Recordatorios -->
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swMealReminders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Recordatorios de comidas según energía"
+                android:textColor="@color/txtPrimary"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
